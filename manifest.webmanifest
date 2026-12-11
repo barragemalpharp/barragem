@@ -1,0 +1,14 @@
+{
+  "name": "Barragem de Tênis",
+  "short_name": "Barragem",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b4532a",
+  "theme_color": "#b4532a",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

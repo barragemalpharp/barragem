@@ -1,7 +1,7 @@
 /* Barragem de Tênis: código da página. Os dados ficam no index.html. */
 (function () {
 'use strict';
-const VER = "2026-12-11.1";
+const VER = "2026-12-11.3";
 const API_URL = "https://barragem.barragemalpharp2027.workers.dev";
 const STYLE = "\n/* VOICE: quadro de avisos do clube: esportivo, claro, direto\n   IDEA: o quadro da barragem, com as plaquinhas de nome em ordem, sobre o saibro\n   PICTURE: o próprio quadro de ranking, sob uma faixa de saibro com linhas de quadra e a bola\n   COLOUR and TYPE: saibro #b4532a, linhas brancas, amarelo-bola de acento; Barlow Condensed + Barlow\n   LAYOUT: faixa de saibro com título e categorias, abas fixas, uma coluna calma de até 920px */\n:root{color-scheme:light dark;--bg:#fff;--ink:#1e1814;--mut:#6b6159;--ln:#ebe3dc;--soft:#f7f2ee;--clay:#b4532a;--clayt:#9a4320;--ball:#d8eb45;--bink:#25300a;--f1:'Barlow Condensed','Arial Narrow',sans-serif;--f2:Barlow,system-ui,-apple-system,'Segoe UI',sans-serif}\n@supports (color:light-dark(#fff,#000)){:root{--bg:light-dark(#fff,#15110f);--ink:light-dark(#1e1814,#f3ece6);--mut:light-dark(#6b6159,#a99d93);--ln:light-dark(#ebe3dc,#2f2723);--soft:light-dark(#f7f2ee,#201a17);--clay:light-dark(#b4532a,#8f3e1d);--clayt:light-dark(#9a4320,#e08d66)}}\n:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}\n*{box-sizing:border-box;min-width:0}\nhtml{-webkit-text-size-adjust:100%;scroll-padding-top:64px}\nbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f2);overflow-x:clip}\nbody.lock{overflow:hidden}\nbody.hasbar{padding-bottom:var(--barh,84px)}\nbutton,input,textarea{font:inherit;color:inherit}\nbutton{cursor:pointer}\n:focus-visible{outline:3px solid var(--clayt);outline-offset:2px}\n.top :focus-visible{outline-color:#fff}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n.wrap{max-width:920px;margin:0 auto;padding-inline:max(4vw,16px)}\n\n/* faixa de saibro */\n.top{position:relative;overflow:hidden;background:var(--clay);color:#fff}\n.court{position:absolute;right:-34px;bottom:-26px;width:min(560px,96vw);pointer-events:none}\n.court .lines{opacity:.3}\n.hd{position:relative;padding-block:30px 24px}\nh1{margin:0 0 6px;font:700 clamp(36px,6.4vw,52px)/1.02 var(--f1);text-wrap:balance;max-width:14em}\n.sub{margin:0;font-weight:500;font-size:16px}\n.sub span{margin:0 .5em;opacity:.65}\n.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}\n.cat{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(0,0,0,.1);color:#fff;font:600 19px/1 var(--f1)}\n.cat.on{background:#fff;border-color:#fff;color:#8a3a19}\n.join{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ball);color:var(--bink);font:600 19px/1 var(--f1);text-decoration:none}\n.join:hover{text-decoration:underline;text-underline-offset:3px}\n\n/* abas */\n.tabbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}\n.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}\n.tabs::-webkit-scrollbar{display:none}\n.tab{flex:none;min-height:50px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font:600 19px/1 var(--f1);color:var(--mut)}\n.tab.on{color:var(--ink);border-bottom-color:var(--clay)}\nmain{padding-block:22px 36px}\n.h2{margin:4px 0 2px;font:700 28px/1.1 var(--f1);text-wrap:balance}\n.h3{margin:30px 0 8px;font:700 22px/1.15 var(--f1)}\n.note{margin:4px 0 12px;color:var(--mut);font-size:14px}\n.empty{padding:28px 0}\n.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:18px;padding:10px 14px;border-radius:10px;background:var(--soft);color:var(--mut);font-size:14px}\n\n/* quadro de ranking */\n.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}\n.bh span{font:600 16px/1 var(--f1);color:var(--mut)}\n.rk{display:grid;grid-template-columns:2.1em 2.6em minmax(0,1fr) auto;align-items:center;gap:0 10px;width:100%;padding:11px 4px 11px 10px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left}\n.rk:hover{background:var(--soft)}\n.rk .n{font:700 30px/1 var(--f1);text-align:right;font-variant-numeric:tabular-nums}\n.rk:nth-child(-n+3) .n{color:var(--clayt)}\n.mvc{text-align:center;white-space:nowrap}\n.mv{font:600 16px/1 var(--f1)}\n.mv.up{color:var(--clayt)}.mv.dn,.mv.eq{color:var(--mut)}\n.mv.nw{display:inline-block;padding:3px 5px;border-radius:5px;background:var(--soft);font:600 13px/1 var(--f2);color:var(--mut)}\n.nm,.who,.pick,.opt{display:flex;flex-direction:column;align-items:flex-start;font-weight:600;font-size:17px;line-height:1.25;text-align:left}\n.nm small,.who small,.pick small,.opt small{font-weight:400;font-size:13px;color:var(--mut)}\n.pt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:700 30px/1 var(--f1);font-variant-numeric:tabular-nums;white-space:nowrap}\n.pa{padding:3px 7px;border-radius:6px;background:var(--ball);color:var(--bink);font:600 13px/1 var(--f2);font-style:normal}\n.legend{margin-top:14px}\n.rk.zf{box-shadow:inset 4px 0 0 var(--ball)}\n.rk.za{box-shadow:inset 4px 0 0 var(--clay)}\n.zl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:13px;color:var(--mut)}\n.zl i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}\n.zl .f{background:var(--ball);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}\n.zl .a{background:var(--clay)}\n\n/* finais e acesso */\n.bk{margin:26px 0 34px}\n.bk .h3{margin:0 0 2px}\n.brk{display:flex;flex-direction:column;gap:10px;margin-top:10px}\n.ph{margin:12px 0 0;font:600 18px/1 var(--f1);color:var(--mut)}\n.bm{padding:10px 12px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}\n.bm.pend{background:var(--soft)}\n.bh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px;font:600 15px/1.2 var(--f1);color:var(--mut)}\n.bl{display:grid;grid-template-columns:3.6em minmax(0,1fr) 1.6em;align-items:center;gap:8px;min-height:40px;padding:4px 0}\n.bl+.bl{border-top:1px dashed var(--ln)}\n.sd{font:600 16px/1 var(--f1);color:var(--mut);white-space:nowrap}\n.bn{font-size:16px;font-weight:600;line-height:1.25}\n.bn i{font-style:normal;font-weight:400;color:var(--mut)}\n.bl .gm{font:700 26px/1 var(--f1);text-align:center;font-variant-numeric:tabular-nums}\n.bl.w .bn{font-weight:700}\n.bl.w .gm{color:var(--clayt)}\n.bl.l .bn,.bl.l .gm{color:var(--mut)}\n.champ{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--ball);color:var(--bink)}\n.champ b{font:700 26px/1.1 var(--f1)}\n.outc{margin:14px 0 0;font-size:15px}\n@media (min-width:760px){\n.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(4,auto);gap:10px 18px;align-items:center}\n.ph{margin:0;grid-row:1;align-self:end}.ph.q{grid-column:1}.ph.s{grid-column:2}.ph.f{grid-column:3}\n.q0{grid-area:2/1}.q1{grid-area:3/1}.q2{grid-area:4/1}.q3{grid-area:5/1}\n.s0{grid-area:2/2/4/3}.s1{grid-area:4/2/6/3}.f0{grid-area:2/3/6/4}\n}\n\n/* rodadas */\n.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;scrollbar-width:thin}\n.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-width:52px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg);font:600 19px/1 var(--f1)}\n.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}\n.chip.add{border-style:dashed;color:var(--clayt)}\n.chip.add.on{background:var(--clay);border:1.5px solid var(--clay);color:#fff}\n.dot{width:9px;height:9px;border-radius:50%;background:var(--ball);box-shadow:inset 0 0 0 1.5px var(--bink)}\n.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:14px}\n.due{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}\n.due .in{min-width:170px;color:var(--ink)}\n.mts{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}\n.mt{padding:12px 14px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--bg)}\n.mt.pend{background:var(--soft)}\n.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px;font:600 17px/1.2 var(--f1);color:var(--mut)}\n.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-items:center}\n.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink);font:600 13px/1.25 var(--f2);white-space:nowrap}\n.mt.pend .tag{background:var(--bg)}\n.tag.z{background:var(--ball);color:var(--bink)}\n.tag.warn{background:light-dark(#fbe3d9,#3d211a);color:var(--clayt)}\n.wait{font-size:13px;font-family:var(--f2);font-weight:500;color:var(--mut)}\n.ln{display:grid;grid-template-columns:2.2em minmax(0,1fr) 1.6em 2.8em;align-items:center;gap:8px;padding:4px 0}\n.ln+.ln{border-top:1px dashed var(--ln)}\n.ln .ps{font:600 17px/1 var(--f1);color:var(--mut);text-align:right}\n.ln .gm{font:700 30px/1 var(--f1);text-align:center;font-variant-numeric:tabular-nums}\n.ln .pp{font:600 18px/1 var(--f1);text-align:right;color:var(--mut);white-space:nowrap}\n.ln.w .who{font-weight:700}\n.ln.w .gm{color:var(--clayt)}\n.ln.w .pp{color:var(--ink)}\n.ln.l .gm{color:var(--mut)}\n.who{min-height:42px;justify-content:center;padding:2px 0;border:0;background:none}\n.who:hover{text-decoration:underline;text-underline-offset:3px}\n.pick{min-height:42px;justify-content:center;padding:3px 10px;border-radius:8px;border:1.5px dashed var(--clayt);background:var(--bg)}\n.pick.on{background:var(--clay);border-style:solid;border-color:var(--clay);color:#fff}\n.pick.on small{color:#fff}\n.xtra .pick{display:inline-flex;vertical-align:middle}\n.xtra{margin:14px 0 0;font-size:15px}\n.hint{padding:10px 12px;border-radius:10px;background:var(--ball);color:var(--bink);font-weight:500}\n.pls{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}\n.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);text-align:left}\n.pl b{margin-right:4px;font:700 18px/1 var(--f1)}\n.pl small{font-size:13px;color:var(--mut);white-space:nowrap}\n.pl.off{background:var(--soft);color:var(--mut)}\n.pl.off span{text-decoration:line-through}\n.genbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--ln)}\n.genbar .note{flex:1 1 160px;margin:0 0 12px}\n\n/* botões e formulários */\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);font-size:15px;font-weight:600}\n.btn:hover{border-color:var(--mut)}\n.btn.pri{background:var(--clay);border-color:var(--clay);color:#fff}\n.btn.ghost{background:transparent}\n.btn.danger{color:var(--clayt)}\n.btn[disabled]{opacity:.45;cursor:not-allowed}\n.btn.wide{width:100%;margin-top:10px}\n.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}\n.acts.start{justify-content:flex-start}\n.in{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--ln);border-radius:9px;background:var(--bg);font-size:16px}\n.in:focus{border-color:var(--clayt)}\ntextarea.in{min-height:150px;resize:vertical;line-height:1.45}\n.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}\n.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}\n.form .in{color:var(--ink)}\n.form.one{grid-template-columns:minmax(0,1fr);margin-top:12px}\n.how{margin:12px 0 4px;font-size:15px}\n.how summary{padding:10px 0;color:var(--clayt);font-weight:600;cursor:pointer}\n.how ol{margin:4px 0 0;padding-left:1.3em}\n.how li{margin:5px 0}\n.plist{border-top:1px solid var(--ln)}\n.pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-bottom:1px solid var(--ln)}\n.pr .ix{width:2.2em;text-align:right;font:700 19px/1 var(--f1);color:var(--mut)}\n.pr>.in{flex:1 1 200px;width:auto}\n.ctl{display:flex;align-items:center;gap:6px;margin-left:auto}\n.ip{font-size:13px;color:var(--mut);white-space:nowrap}\n.ic{min-width:44px;min-height:44px;border:1.5px solid var(--ln);border-radius:9px;background:var(--bg);font-size:17px}\n.ic[disabled]{opacity:.35;cursor:not-allowed}\n.tg{min-height:44px;padding:0 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--bg);font-size:14px;font-weight:600}\n.tg.out{background:var(--soft);color:var(--mut)}\n.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}\n.row .in{flex:1 1 220px;width:auto}\n\n/* regras */\n.rules{max-width:720px}\n.rules h3{margin:28px 0 8px;font:700 22px/1.15 var(--f1)}\n.rules table{width:100%;margin:8px 0 14px;border-collapse:collapse;font-size:15px}\n.rules th{padding:6px;border-bottom:2px solid var(--ink);font:600 16px/1.2 var(--f1);color:var(--mut);text-align:left}\n.rules td{padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:top}\n.rules .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}\n.rules ol,.rules ul{padding-left:1.3em}\n.rules li{margin:4px 0}\n\n/* rodapé, barra de publicação, janelas */\n.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding-block:14px 24px;border-top:1px solid var(--ln);color:var(--mut);font-size:13px}\n.lnk{padding:12px 0;border:0;background:none;color:var(--clayt);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}\n.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--bg);box-shadow:0 -6px 24px rgba(0,0,0,.18)}\n.bar .in2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:920px;margin:0 auto;padding:10px max(4vw,16px)}\n.bar .in2>span{flex:1 1 180px;font-weight:600}\n.bar .btn{background:transparent;border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}\n.bar .btn.pri{background:var(--ball);border-color:var(--ball);color:var(--bink)}\n.ov{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(25,14,9,.55)}\n.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px max(4vw,18px) 20px;border-radius:18px 18px 0 0;background:var(--bg);box-shadow:0 -10px 40px rgba(0,0,0,.25)}\n.sheet:focus{outline:none}\n@media (min-width:640px){.ov{align-items:center;padding:24px}.sheet{border-radius:16px}}\n.seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}\n.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--bg);font-size:15px;font-weight:600}\n.seg .on,.opt.on,.sc.on{background:var(--clay);border-color:var(--clay);color:#fff}\n.opt.on small,.sc.on small{color:#fff}\n.lb{margin:14px 0 6px;font-size:15px;font-weight:600}\n.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.opt{justify-content:center;gap:2px;min-height:60px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg)}\n.scs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}\n.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);font:700 23px/1 var(--f1)}\n.sc small{margin-top:3px;font:500 13px/1 var(--f2);opacity:.8}\n.pv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}\n.pv b{margin-left:4px;font:700 21px/1 var(--f1)}\n.ask{margin:4px 0 8px;font-size:17px}\n.spark{display:block;width:100%;height:auto;margin:12px 0 4px}\n.spark polyline{fill:none;stroke:var(--clay);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}\n.spark circle{fill:var(--bg);stroke:var(--clay);stroke-width:2}\n.spark .g{stroke:var(--ln);stroke-width:1;stroke-dasharray:3 3}\n.spl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;color:var(--mut);font-size:13px}\n.hist{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--ln)}\n.hist li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}\n.rn{font:700 18px/1 var(--f1);color:var(--mut)}\n.hv{font:700 20px/1 var(--f1);white-space:nowrap}\n#toast{position:fixed;left:50%;bottom:24px;z-index:40;max-width:min(92vw,480px);padding:11px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;opacity:0;transform:translate(-50%,16px);transition:opacity .2s,transform .2s;pointer-events:none}\n#toast.on{opacity:1;transform:translate(-50%,0)}\nbody.hasbar #toast{bottom:calc(var(--barh,84px) + 12px)}\n@media (max-width:600px){.rk{grid-template-columns:1.8em 2.3em minmax(0,1fr) auto;gap:0 8px}.rk .n,.pt{font-size:27px}.h2{font-size:26px}.court{opacity:.85}}\n\n/* simulação */\n.sim-in .mt{animation:pop .5s both;animation-delay:calc(var(--d,0) * 110ms / var(--sp,1))}\n@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n.flash{animation:flash calc(1.3s / var(--sp,1)) ease-out}\n@keyframes flash{0%{box-shadow:0 0 0 4px var(--ball);transform:scale(1.02)}100%{box-shadow:0 0 0 0 rgba(216,235,69,0);transform:none}}\n.bar.sim{background:#1e1814;color:#f3ece6}\n.bar.sim .in2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}\n.bar.sim .btn{background:transparent;border-color:rgba(243,236,230,.35);color:#f3ece6}\n.bar.sim .btn.pri{background:var(--ball);border-color:var(--ball);color:var(--bink)}\n.simp{height:4px;border-radius:2px;background:rgba(243,236,230,.18);overflow:hidden}\n.simp i{display:block;height:100%;background:var(--ball);transition:width .4s}\n.simt b{display:block;margin-bottom:3px;font:700 19px/1.15 var(--f1);color:var(--ball)}\n.simt span{display:block;font-size:14px;line-height:1.45}\n.simt span b{display:inline;margin:0;font:600 14px/1.45 var(--f2);color:#f3ece6}\n.simc{display:flex;flex-wrap:wrap;gap:8px}\n.demo .acts .btn{min-height:44px}\n\n/* regras em detalhe */\n.toc{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;padding:2px 0 8px;scrollbar-width:none}\n.toc::-webkit-scrollbar{display:none}\n.toc button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--ln);border-radius:999px;background:var(--bg);font:600 17px/1 var(--f1)}\n.rsec{scroll-margin-top:64px}\n.rules h3{margin:30px 0 8px}\n.chk{margin:14px 0 6px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}\n.chk>b{display:block;margin-bottom:2px;font:700 17px/1.2 var(--f1);color:var(--clayt)}\n.chk p{margin:0}\n.calc{margin:16px 0 8px;padding:14px;border:1px solid var(--ln);border-radius:14px}\n.calc .lb{margin-top:0}\n.calc .seg{margin:8px 0}\n.calc .scs{margin:8px 0}\n.why{flex-basis:100%;font-size:14px;color:var(--mut)}\n.hist li.tot{border-bottom:0;font-weight:600}\n.hist i{font-style:normal;color:var(--mut)}\n.evbox{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--clay)}\n.evbox h3{margin:0 0 4px;font:600 17px/1.2 var(--f1);letter-spacing:.02em;text-transform:uppercase}\n.evbox ul{margin:0;padding:0;list-style:none}\n.evbox li{margin:8px 0 0;font-size:14px;line-height:1.5}\n.evbox .evr{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:999px;background:var(--clay);color:#fff;font:600 12px/1.5 var(--f2)}\n.nm small .via{font-weight:600;color:var(--clayt)}\n.pdn{display:flex;flex-direction:column;gap:2px;min-width:0}.pdn small{color:var(--mut);font-size:13px}\n.grps{display:grid;gap:14px;margin-top:12px}\n.grp{padding:12px;border:1px solid var(--ln);border-radius:12px}\n.gh{margin:0 0 6px;font:600 20px/1.1 var(--f1)}\n.gt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}\n.gt th{font-weight:600;color:var(--mut);text-align:left;padding:4px 6px;border-bottom:1px solid var(--ln)}\n.gt td{padding:5px 6px;border-bottom:1px solid var(--ln)}.gt .r{text-align:right;white-space:nowrap}\n.gt td small{color:var(--mut)}\n.gt tr.cl td{background:var(--soft);font-weight:600}\n.gms{display:grid;gap:8px}\n.brk.atp{margin-top:16px}\n@media (min-width:760px){\n.grps{grid-template-columns:repeat(2,minmax(0,1fr))}\n.brk.atp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(2,auto)}\n.brk.atp .ph.s{grid-column:1}.brk.atp .ph.f{grid-column:2}\n.brk.atp .s0{grid-area:2/1}.brk.atp .s1{grid-area:3/1}.brk.atp .f0{grid-area:2/2/4/3}\n}\n.gms .bm{padding:6px 10px 8px;border-radius:10px}\n.gms .bh2{font-size:13px;margin-bottom:0}\n.gms .bl{min-height:28px;padding:2px 0;grid-template-columns:3em minmax(0,1fr) 1.4em;gap:6px}\n.gms .sd{font-size:14px}.gms .bn{font-size:15px}.gms .bl .gm{font-size:20px}\n.gms .btn.wide{margin-top:6px;padding:6px 10px;min-height:0;font-size:14px}\nselect{font:inherit;color:inherit}\nbutton.join{border:0;cursor:pointer}\n.iscb{margin:6px 0 18px;padding:2px 14px 14px;border-radius:12px;background:var(--soft)}\n.iscb .h3{margin:12px 0 4px}.iscb p{margin:4px 0}.iscb .acts{margin-top:10px}\n.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n.tgl{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}\n.tgl input{width:22px;height:22px;accent-color:var(--clay);flex:none}\n.ir .pdn{flex:1 1 220px}\n.ist{font-style:normal;font-weight:600}.ist-ok{color:var(--clayt)}.ist-wait{color:var(--mut)}.ist-in{color:var(--ink)}\n.okk{margin:6px 0 10px;font:600 22px/1.2 var(--f1)}\n.mail{margin:16px 0 6px;padding:12px 14px;border:1.5px dashed var(--ln);border-radius:12px;background:var(--soft)}\n.mail p{margin:6px 0}.mail .acts{margin-top:8px}\n.mail .mtag{color:var(--mut);font-size:13px}\n.mfrom{display:flex;flex-direction:column;padding-bottom:8px;border-bottom:1px solid var(--ln);font-size:15px}.mfrom span{color:var(--mut);font-size:14px}\n.imprev i{font-style:normal;color:var(--mut)}\n.imprev{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft)}\n.imprev p{margin:6px 0}.imprev small{color:var(--mut);line-height:1.5}\n.sel{width:auto;min-width:0;padding:0 6px;font-size:15px}\n.imprev .lim{color:var(--clayt)}\n.dvs{display:inline-flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(0,0,0,.2)}\n.dv{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 19px/1 var(--f1);letter-spacing:.01em}\n.dv.on{background:#fff;color:#8a3a19}\n.dvs+.cats{margin-top:12px}\n.h2.sp{margin-top:34px}\n.nxt{margin-top:22px;padding:2px 16px 16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--clay)}\n.nxt .h3{margin:14px 0 6px}.nxt p{margin:6px 0}\n.hst{margin-top:10px}.hs{padding:10px 0;border-bottom:1px solid var(--ln)}.hs p{margin:0}\n.hs ul{margin:6px 0 0;padding-left:18px;font-size:15px}.hs li{margin:3px 0}\n.note.sp{margin-top:18px}\n.aviso{margin:14px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}\n.aviso p{margin:0 0 6px}.aviso .lnk{padding:4px 0;font-size:14px}\n.tgl.ac{align-items:flex-start;font-size:14px;line-height:1.45;min-height:0;padding:6px 0}\n.tgl.ac input{margin-top:1px}\n.priv{margin:8px 0 0;padding-left:18px;font-size:15px}.priv li{margin:6px 0}\n.foot .fl{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}\n.priv a,.foot a.lnk{color:var(--clayt)}\n.dv small{font:600 12px/1 var(--f2);opacity:.75;margin-left:4px}\n.ir .zap{color:var(--clayt);font-weight:600}\n";
 const ROOT_HTML = "\n<header class=\"top\">\n<svg class=\"court\" viewBox=\"0 0 500 240\" aria-hidden=\"true\" focusable=\"false\">\n<g class=\"lines\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"><rect x=\"12\" y=\"10\" width=\"475\" height=\"219\"/><path d=\"M12 37.4H487M12 201.6H487M121.5 37.4V201.6M377.5 37.4V201.6M121.5 119.5H377.5M12 119.5H24M475 119.5H487\"/><path d=\"M249.5 0V240\" stroke-width=\"5\" stroke-dasharray=\"2 4\"/></g>\n<ellipse cx=\"420\" cy=\"214\" rx=\"15\" ry=\"4.5\" fill=\"#000\" opacity=\".2\"/><circle cx=\"414\" cy=\"200\" r=\"12\" fill=\"#d8eb45\"/><path d=\"M404.5 192.5c5.5 3.2 6.6 12 1.2 17.6M423.5 190.5c-5.5 3.2-6.6 12-1.2 17.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" opacity=\".9\"/>\n</svg>\n<div class=\"wrap hd\" id=\"hd\"><h1>Barragem de Tênis 2027</h1><p class=\"sub\">Ranking, rodadas e resultados</p></div>\n</header>\n<nav class=\"tabbar\" aria-label=\"Seções\"><div class=\"wrap tabs\" id=\"tabs\"></div></nav>\n<main class=\"wrap\" id=\"main\"><p class=\"note\">Carregando o ranking…</p></main>\n<footer class=\"wrap foot\" id=\"ft\"></footer>\n<div id=\"bar\"></div>\n<div id=\"modal\"></div>\n<div id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n";
@@ -463,7 +463,9 @@ function blankSeason(title, sub) {
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap';
 function headHTML(title) {
-  return '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>' +
+  return '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n' +
+    '<meta name="theme-color" content="#b4532a">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Barragem">\n' +
+    '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n<title>' +
     String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;') +
     '</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="' +
     FONTS + '" rel="stylesheet">\n<style>body{margin:0;background:#fff;color:#1e1814;font:16px/1.5 system-ui,sans-serif}.boot{padding:28px 20px;color:#6b6159}@media (prefers-color-scheme:dark){body{background:#15110f;color:#f3ece6}}</style>';
@@ -611,7 +613,7 @@ const DK = 'barragem-rascunho', UK = 'barragem-ui', AK = 'barragem-org', PK = 'b
 const MODE = window.claude && typeof window.claude.use === 'function' ? 'claude' : 'web';
 /* servidor da barragem (inscrições, login da organização e publicação); vazio na prévia e nas cópias sem servidor */
 const API = MODE === 'web' && typeof API_URL === 'string' ? API_URL.replace(/\/+$/, '') : '';
-const SK = 'barragem-sessao';
+const SK = 'barragem-sessao', LK = 'barragem-limpar', MK = 'barragem-minha';   // MK: a inscrição feita neste aparelho (só nome e barragem)   // LK: inscrições importadas cujo contato será apagado quando a página for publicada
 let eu = API ? store.get(SK) : null;   // quem entrou neste aparelho: { token, email, papel }
 if (eu && !(eu.token && eu.email)) eu = null;
 async function api(path, body, auth) {
@@ -627,7 +629,8 @@ async function api(path, body, auth) {
 const insWeb = () => ({
   sim: false,
   async send(f) { const r = await api('/api/insc', f); if (!r.ok) throw r; return r.j; },
-  async confirm() { return null; },
+  async confirm(id) { const r = await api('/api/insc/confirmar', { id }, true); if (!r.ok) throw r; return (ISC || []).find(x => x.id === id) || null; },
+  async pub() { const r = await api('/api/inscritos'); if (!r.ok) throw r; return r.j.L || []; },
   async list() { if (!eu) return []; const r = await api('/api/insc', null, true); if (!r.ok) throw r; return r.j.L || []; },
   async del(id) { const r = await api('/api/insc/apagar', { id }, true); if (!r.ok) throw r; },
   async purge(ids) { const r = await api('/api/insc/limpar', { ids }, true); if (!r.ok) throw r; }
@@ -690,10 +693,17 @@ const INS = MODE !== 'claude' ? (API ? insWeb() : null) : {
   },
   async confirm(id) { const L = this.all(), r = L.find(x => x.id === id); if (r && !r.conf) { r.conf = Date.now(); this.keep(L); } return r; },
   async list() { return this.all().slice(); },
+  async pub() { return this.all().filter(r => r.conf).sort((a, b) => a.conf - b.conf).map(r => ({ nome: r.nome, div: r.div })); },
   async del(id) { this.keep(this.all().filter(x => x.id !== id)); },
   async purge(ids) { const L = this.all(), t = Date.now(); L.forEach(r => { if (ids.includes(r.id)) { r.email = ''; r.quadra = ''; r.lote = ''; r.imp = t; } }); this.keep(L); },
   async reset() { iscMem = null; store.set(IK, null); }
 };
+let IPUB = null;   // lista pública de inscritos confirmados (só nome e barragem)
+async function pubLoad() { if (!INS) return; try { IPUB = await INS.pub(); } catch (e) { IPUB = IPUB || []; } }
+const pubMine = () => (IPUB || []).filter(r => (r.div || G.divs[0].id) === S.id);
+const minha = () => { const m = store.get(MK); return m && m.nome && (m.div || G.divs[0].id) === S.id ? m : null; };
+const minhaOk = () => { const m = minha(); return !!m && pubMine().some(r => normName(r.nome) === normName(m.nome)); };
+const showInsc = () => !!INS && !SIM && (inscAberta() || pubMine().length > 0);
 async function iscLoad() { if (!INS) return; try { ISC = await INS.list(); } catch (e) { ISC = ISC || []; } }
 const inscAberta = () => INS && !INS.sim ? G.insc === true : G.insc !== false;
 const iscOn = () => !!INS && inscAberta();
@@ -731,13 +741,13 @@ function vHead(c) {
     : k >= S.total ? 'Temporada regular encerrada, finais a seguir' : `Rodada ${k} de ${S.total} encerrada`;
   const cats = S.cats.length > 1 || admin
     ? S.cats.map((x, i) => `<button class="cat${i === ui.cat ? ' on' : ''}" data-a="cat" data-i="${i}" aria-pressed="${i === ui.cat}">${esc(x.name)}</button>`).join('') : '';
-  const join = SIM ? '' : iscOn() ? '<button class="join" data-a="iscOpen">Quero participar</button>'
+  const join = SIM ? '' : INS && minhaOk() ? '<button class="join" data-a="tab" data-t="insc">Inscrito ✓</button>' : iscOn() ? '<button class="join" data-a="iscOpen">Quero participar</button>'
     : !INS && /^https:\/\/\S+$/i.test(G.signup || '') ? `<a class="join" href="${esc(G.signup)}" target="_blank" rel="noopener">Quero participar</a>` : '';
   const dvs = VD().length > 1 && !SIM ? `<div class="dvs" role="group" aria-label="Barragem">${G.divs.map((d, i) => admin || !d.oculta ? `<button class="dv${i === ui.div ? ' on' : ''}" data-a="div" data-i="${i}" aria-pressed="${i === ui.div}">${esc(d.name)}${d.oculta ? ' <small>oculta</small>' : ''}</button>` : '').join('')}</div>` : '';
   return `<h1>${esc(G.title)}</h1><p class="sub">${G.sub ? esc(G.sub) + '<span aria-hidden="true">·</span>' : ''}${VD().length > 1 ? esc(S.name) + '<span aria-hidden="true">·</span>' : ''}${esc(st)}</p>${dvs}${cats || join ? `<div class="cats">${cats}${join}</div>` : ''}`;
 }
-const TABS = [['regras', 'Regras'], ['ajuda', 'Como usar'], ['rank', 'Ranking'], ['rodadas', 'Rodadas'], ['finais', 'Finais'], ['jog', 'Jogadores', 1], ['cfg', 'Ajustes', 1]];
-const vTabs = () => TABS.filter(t => !t[2] || admin).map(t => `<button class="tab${ui.tab === t[0] ? ' on' : ''}" data-a="tab" data-t="${t[0]}"${ui.tab === t[0] ? ' aria-current="page"' : ''}>${t[1]}</button>`).join('');
+const TABS = [['regras', 'Regras'], ['ajuda', 'Como usar'], ['rank', 'Ranking'], ['insc', 'Inscritos', 2], ['rodadas', 'Rodadas'], ['finais', 'Finais'], ['jog', 'Jogadores', 1], ['cfg', 'Ajustes', 1]];
+const vTabs = () => TABS.filter(t => t[2] === 2 ? showInsc() : !t[2] || admin).map(t => `<button class="tab${ui.tab === t[0] ? ' on' : ''}" data-a="tab" data-t="${t[0]}"${ui.tab === t[0] ? ' aria-current="page"' : ''}>${t[1]}</button>`).join('');
 function vFoot() {
   let s = `<span>${E.at ? 'Atualizado em ' + esc(when(E.at)) : 'Regras da temporada 2027'}</span><span class="fl">${G.contato ? `<a class="lnk" href="mailto:${esc(G.contato)}">${esc(G.contato)}</a>` : ''}<button class="lnk" data-a="priv">Privacidade</button></span>`;
   if (MODE === 'claude') { if (canAdmin) s += `<button class="lnk" data-a="adm">${TEST ? (admin ? 'Sair do teste' : 'Testar como organizador') : admin ? 'Ver como visitante' : 'Voltar ao modo organizador'}</button>`; }
@@ -1026,6 +1036,24 @@ ${f.t === 's' ? `<p class="lb">Placar: games do vencedor x do perdedor</p><div c
 
 /* ---------- jogadores e ajustes (organizador) ---------- */
 const nJog = x => x + (x === 1 ? ' jogador' : ' jogadores');
+/* aba pública Inscritos: quem confirmou a inscrição e ainda não foi colocado numa série */
+function vInscritos() {
+  const h = `<h2 class="h2">Inscritos${esc(DVN())}</h2>`, m = minha(), ok = minhaOk();
+  const eu1 = !m ? '' : ok ? `<p class="okk">✓ Inscrição realizada: ${esc(m.nome)}</p>`
+    : `<p class="hint">Falta confirmar a inscrição de ${esc(m.nome)}: abra o e-mail que mandamos e toque em Confirmar inscrição. Se não achar, olhe no spam. Depois de confirmar, volte aqui.</p>`;
+  if (!IPUB) return h + eu1 + '<p class="note">Carregando a lista…</p>';
+  const dentro = new Set(); S.cats.forEach(c => c.players.forEach(p => { if (!p.out) dentro.add(normName(p.name)); }));
+  const L = pubMine().filter(r => !dentro.has(normName(r.nome))), nm = m ? normName(m.nome) : '';
+  const rows = L.map((r, i) => `<div class="pr"><span class="pdn"><b>${i + 1}. ${esc(r.nome)}</b>${nm && normName(r.nome) === nm ? '<small>você</small>' : ''}</span><span class="ctl"><i class="ist ist-ok">inscrição confirmada</i></span></div>`).join('');
+  return `${h}${eu1}
+<p class="note">${L.length ? (L.length === 1 ? '1 inscrição confirmada' : L.length + ' inscrições confirmadas') + ', por ordem de confirmação. ' : ''}Quem aparece aqui fez a inscrição e confirmou pelo e-mail. As séries ainda não estão definidas: depois das inscrições, a organização faz a análise técnica dos inscritos e define a série de cada um, antes da rodada 1. A série pedida na ficha é uma indicação.</p>
+<div class="plist">${rows || `<p class="note">${pubMine().length ? 'Os inscritos confirmados já estão nas séries: veja a aba Ranking.' : 'Ninguém confirmou a inscrição ainda.'}</p>`}</div>
+${iscOn() ? `<div class="acts start"><button class="btn${m ? '' : ' pri'}" data-a="iscOpen">${m ? 'Fazer outra inscrição' : 'Quero participar'}</button></div>` : ''}`;
+}
+/* simulação de teste do organizador: roda a temporada numa cópia, com resultados sorteados; nada é gravado nem publicado */
+const vSimBtn = () => G.demo || MODE === 'claude' ? '' : `<div class="iscb simb"><h3 class="h3">Simulação de teste${esc(DVN())}</h3>
+<p class="note">Roda a temporada inteira com os jogadores cadastrados nas séries, com resultados sorteados pelo computador: rodadas, ranking, finais e acesso. Serve para conferir se está tudo certo antes de começar. Nada é publicado nem gravado: ao sair, tudo volta como estava.</p>
+<div class="acts start"><button class="btn" data-a="simStart">Simular a temporada com estes jogadores</button></div></div>`;
 function vIsc() {
   if (!INS) return '';
   const h = `<h3 class="h3">Inscrições pelo site${esc(DVN())}</h3>`;
@@ -1057,7 +1085,7 @@ function vPlayers(c) {
   }).join('');
   return `<h2 class="h2">Jogadores · ${esc(c.name)}</h2>
 <p class="note">${started ? 'A temporada já começou e o ranking inicial está travado. Novos jogadores entram com a pontuação do último colocado e jogam a partir da próxima rodada gerada. Quem sai da temporada fica fora do ranking e dos confrontos.' + (fixedCat(S, S.cats.indexOf(c)) ? ` Esta série tem sempre ${SIZE} jogadores: novatos entram pelo desafio de entrada, e quem sai é substituído pelo 1º da série de baixo.` : '') : (DRAW ? 'A ordem da lista é o ranking inicial: ela desempata pontos iguais (a rodada 1 é sorteada entre todos da série). ' : 'A ordem da lista é o ranking inicial: ela define os confrontos da rodada 1 e desempata pontos iguais. ') + 'Todos começam com 0 ponto. As setas ajustam a ordem' + (free.length > 1 ? ' e o seletor de série passa o jogador para outra série' : '') + '.'}</p>
-${started ? '' : vSizes('Antes de sortear a rodada 1, acerte as séries:', ' Use o seletor de série ao lado de cada nome.')}${vIsc()}
+${started ? '' : vSizes('Antes de sortear a rodada 1, acerte as séries:', ' Use o seletor de série ao lado de cada nome.')}${vIsc()}${vSimBtn()}
 <div class="plist">${rows || '<p class="note">Nenhum jogador cadastrado.</p>'}</div>
 <h3 class="h3">Adicionar jogadores</h3>
 <textarea class="in" id="addn" placeholder="Um nome por linha${started ? '' : ', na ordem do ranking inicial'}"></textarea>
@@ -1266,7 +1294,8 @@ function vHelp() {
 <nav class="toc" aria-label="Seções">${toc}</nav>
 <section class="rsec" id="r-jog"><h3>Para os jogadores</h3><ul>
 ${VD().length > 1 ? `<li><b>Masculina e feminina:</b> o botão no topo troca de barragem. Cada uma tem suas séries, ranking, rodadas e finais.</li>` : ''}<li><b>Categorias:</b> troque entre ${S.cats.map(c => esc(catShort(c))).join(', ')} nos botões do topo.</li>
-<li><b>Inscrição:</b> o botão Quero participar, no topo, abre a ficha: nome completo, quadra, lote, ${PD().length > 1 ? 'barragem, ' : ''}série, WhatsApp e e-mail. A inscrição só vale depois de confirmar pelo link que chega no e-mail.</li>
+<li><b>Inscrição:</b> o botão Quero participar, no topo, abre a ficha: nome completo, quadra, lote, ${PD().length > 1 ? 'barragem, ' : ''}série, WhatsApp e e-mail. A inscrição só vale depois de confirmar pelo link que chega no e-mail; se não achar o e-mail, olhe no spam. Confirmada, seu nome aparece na aba Inscritos. As séries são definidas pela organização depois das inscrições, com a análise técnica dos inscritos; a série pedida na ficha é uma indicação.</li>
+<li><b>No celular, como app:</b> no iPhone, abra esta página no Safari, toque em Compartilhar e em Adicionar à Tela de Início. No Android, abra no Chrome, toque nos três pontinhos e em Adicionar à tela inicial. O ícone da barragem fica junto dos outros apps e abre sempre a versão mais recente.</li>
 <li><b>Privacidade:</b> nome, série e resultados são públicos; e-mail, quadra e lote ficam só com a organização e são apagados quando a inscrição entra na barragem. O aviso completo fica no rodapé, em Privacidade.</li>
 <li><b>Ranking:</b> mostra a posição, a variação desde a rodada anterior (▲ subiu, ▼ caiu), os jogos com vitórias (V) e derrotas (D) e os pontos. Em amarelo, ao lado dos pontos, aparece o que cada um já ganhou na rodada em andamento.</li>
 <li><b>Faixas no ranking:</b> a amarela marca a zona da Finals (8 primeiros da ${A}); a laranja marca a zona de acesso.</li>
@@ -1401,16 +1430,16 @@ const mIns = () => {
 <div class="acts"><button class="btn" data-a="close">Cancelar</button><button class="btn${pl ? '' : ' pri'}" data-a="insPrev">Ver prévia</button></div>${prev}`;
 };
 /* aviso de privacidade: aparece no rodapé e na ficha de inscrição; a versão fica gravada em cada inscrição aceita */
-const AVISO_V = '2026-12-08b';
+const AVISO_V = '2026-12-11a';
 function vPriv() {
   const ct = G.contato ? `<a href="mailto:${esc(G.contato)}">${esc(G.contato)}</a>` : 'o e-mail da organização';
   return `<h2 class="h2">Aviso de privacidade</h2>
-<p class="note">Versão de 08/12/2026, com o WhatsApp. Vale para a inscrição e para esta página.</p>
+<p class="note">Versão de 11/12/2026, com a lista de inscritos. Vale para a inscrição e para esta página.</p>
 <ul class="priv">
 <li><b>Quem cuida dos dados:</b> a organização da barragem, formada por moradores voluntários. Contato: ${ct}.</li>
 <li><b>O que pedimos na inscrição:</b> nome completo, quadra, lote, ${PD().length > 1 ? 'barragem (masculina ou feminina), ' : ''}série, WhatsApp e e-mail.</li>
 <li><b>Para quê:</b> o e-mail serve para confirmar a inscrição; quadra e lote, para conferir que a pessoa mora no condomínio; o WhatsApp, para a organização falar com você e incluir você no grupo da barragem; nome${PD().length > 1 ? ', barragem' : ''} e série, para montar as séries.</li>
-<li><b>O que fica público:</b> nome, série, jogos, resultados, pontos e classificação, nesta página aberta na internet. A página pede aos buscadores, como o Google, que não a mostrem nas pesquisas.</li>
+<li><b>O que fica público:</b> seu nome na lista de inscritos, assim que você confirma a inscrição; depois, nome, série, jogos, resultados, pontos e classificação. Tudo nesta página, aberta na internet. A página pede aos buscadores, como o Google, que não a mostrem nas pesquisas.</li>
 <li><b>O que não fica público:</b> WhatsApp, e-mail, quadra e lote. Só a organização vê. E-mail, quadra e lote são apagados quando a inscrição entra na barragem; o WhatsApp fica com a organização enquanto você estiver na barragem.</li>
 <li><b>Onde os dados ficam:</b> em serviços de internet que podem guardá-los fora do Brasil (Cloudflare, Google e GitHub).</li>
 <li><b>Menores de 18 anos:</b> a inscrição é feita pelo pai, pela mãe ou pelo responsável legal.</li>
@@ -1425,7 +1454,7 @@ const mIscF = () => {
   const f = modal.f, st = modal.st;
   if (st === 'ok' || st === 'dup') return `<h2 class="h2">${st === 'dup' ? 'Você já está inscrito' : 'Inscrição confirmada'}</h2>
 <p class="okk">✓ ${esc(f.nome)} · ${PD().length > 1 && f.divNome ? esc(f.divNome) + ' · ' : ''}${esc(f.serie)}</p>
-<p class="note">${st === 'dup' ? 'Este e-mail já tem uma inscrição confirmada, não precisa fazer de novo.' : 'Pronto, sua inscrição vale.'} A organização coloca os inscritos nas séries antes da primeira rodada. Na página aparece só o seu nome; e-mail, quadra e lote ficam só com a organização.</p>
+<p class="note">${st === 'dup' ? 'Este e-mail já tem uma inscrição confirmada, não precisa fazer de novo.' : 'Pronto, sua inscrição vale.'} Seu nome aparece na aba Inscritos. A organização faz a análise técnica dos inscritos e define as séries antes da primeira rodada. Na página aparece só o seu nome; e-mail, quadra e lote ficam só com a organização.</p>
 ${INS.sim ? '<p class="note">Na prévia: no teste do organizador, a inscrição aparece na aba Jogadores, em Inscrições pelo site.</p>' : ''}
 <div class="acts"><button class="btn pri" data-a="close">Fechar</button></div>`;
   if (st === 'sent') return `<h2 class="h2">Falta confirmar</h2>
@@ -1445,11 +1474,11 @@ ${INS.sim ? `<div class="mail" role="group" aria-label="E-mail de confirmação,
 <div class="form one"><label>Nome completo<input class="in" id="fNome" data-f="nome" value="${esc(f.nome)}" autocomplete="name" maxlength="60"></label>
 <div class="duo"><label>Quadra<input class="in" id="fQuadra" data-f="quadra" value="${esc(f.quadra)}" maxlength="10" autocomplete="off"></label><label>Lote<input class="in" id="fLote" data-f="lote" value="${esc(f.lote)}" maxlength="10" autocomplete="off"></label></div>
 ${pub.length > 1 ? `<label>Barragem<select class="in" id="fDiv" data-f="div">${dopt}</select></label>` : ''}
-<label>Série em que quer jogar<select class="in" id="fCat" data-f="cat"><option value="">Escolha a série</option>${opt}</select></label>
+<label>Série pretendida<select class="in" id="fCat" data-f="cat"><option value="">Escolha a série</option>${opt}</select></label>
 <label>WhatsApp, com DDD<input class="in" id="fWhats" data-f="whats" type="tel" inputmode="tel" value="${esc(f.whats || '')}" autocomplete="tel-national" placeholder="(16) 99999-9999" maxlength="20"></label>
 <label>E-mail<input class="in" id="fEmail" data-f="email" type="email" inputmode="email" value="${esc(f.email)}" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120"></label></div>
-<p class="note">${fixed.length ? `${pub.length > 1 ? 'Na ' + esc(dv.name.toLowerCase()) + ', ' + (fixed.length > 1 ? 'as séries ' : 'a série ') : fixed.length > 1 ? 'As séries ' : 'A série '}${fixed.join(' e ')} ${fixed.length > 1 ? 'têm' : 'tem'} ${dsz} vagas${fixed.length > 1 ? ' cada' : ''}. Quando as inscrições terminarem, a organização revisa as séries.` : ''}</p>
-<div class="aviso"><p><b>Privacidade:</b> nome, série e resultados ficam públicos nesta página. WhatsApp, e-mail, quadra e lote ficam só com a organização; e-mail, quadra e lote são apagados quando a inscrição entra na barragem. Os dados podem ficar em servidores fora do Brasil. <button class="lnk" data-a="privF">Ler o aviso completo</button></p>
+<p class="note"><b>Análise técnica das séries:</b> a série escolhida aqui é uma indicação. Quando as inscrições terminarem, a organização faz a análise técnica dos inscritos e define a série de cada um, antes da rodada 1. ${fixed.length ? `${pub.length > 1 ? 'Na ' + esc(dv.name.toLowerCase()) + ', ' + (fixed.length > 1 ? 'as séries ' : 'a série ') : fixed.length > 1 ? 'As séries ' : 'A série '}${fixed.join(' e ')} ${fixed.length > 1 ? 'têm' : 'tem'} ${dsz} vagas${fixed.length > 1 ? ' cada' : ''}.` : ''}</p>
+<div class="aviso"><p><b>Privacidade:</b> seu nome aparece na lista de inscritos assim que você confirmar a inscrição; depois, nome, série e resultados ficam públicos nesta página. WhatsApp, e-mail, quadra e lote ficam só com a organização; e-mail, quadra e lote são apagados quando a inscrição entra na barragem. Os dados podem ficar em servidores fora do Brasil. <button class="lnk" data-a="privF">Ler o aviso completo</button></p>
 <label class="tgl ac"><input type="checkbox" id="fAceite" data-f="aceite"${f.aceite === true ? ' checked' : ''}> Li o aviso de privacidade e concordo. Se o inscrito tem menos de 18 anos, sou o pai, a mãe ou o responsável legal.</label></div>
 <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn pri" data-a="iscSend"${modal.busy ? ' disabled' : ''}>${modal.busy ? 'Enviando…' : 'Enviar inscrição'}</button></div>`;
 };
@@ -1460,14 +1489,14 @@ const mIsc = () => {
   S.cats.forEach(c => c.players.forEach(p => { if (!p.out) known.add(normName(p.name)); }));
   const ser = r => { const c = S.cats.find(x => x.id === r.cat) || S.cats.find(x => catKey(x.name) === catKey(r.serie)); return c ? catShort(c) : String(r.serie || '?'); };
   const stat = r => !r.conf ? '<i class="ist ist-wait">esperando confirmar o e-mail</i>' : known.has(normName(r.nome)) ? '<i class="ist ist-in">já na barragem</i>' : '<i class="ist ist-ok">confirmada</i>';
-  const rows = L.map(r => `<div class="pr ir"><span class="pdn"><b>${esc(r.nome)} · Série ${esc(ser(r))}</b><small>${r.whats ? `<a class="zap" href="${esc(zapLink(r.whats))}" target="_blank" rel="noopener">WhatsApp ${esc(fmtZap(r.whats))}</a> · ` : ''}${r.imp ? 'importada em ' + esc(when(r.imp)) + ' · e-mail, quadra e lote apagados' : `Quadra ${esc(r.quadra)} · Lote ${esc(r.lote)} · ${esc(r.email)}`}</small><small>${esc(when(r.at))} · ${stat(r)}</small></span><span class="ctl">${INS.sim && !r.conf ? `<button class="btn" data-a="iscConf" data-id="${esc(r.id)}">Simular confirmação</button>` : ''}${INS.sim || (eu && eu.papel === 'admin') ? `<button class="ic" data-a="iscDel" data-id="${esc(r.id)}" aria-label="Excluir a inscrição de ${esc(r.nome)}">✕</button>` : ''}</span></div>`).join('');
+  const rows = L.map(r => `<div class="pr ir"><span class="pdn"><b>${esc(r.nome)} · Série ${esc(ser(r))}</b><small>${r.whats ? `<a class="zap" href="${esc(zapLink(r.whats))}" target="_blank" rel="noopener">WhatsApp ${esc(fmtZap(r.whats))}</a> · ` : ''}${r.imp ? 'importada em ' + esc(when(r.imp)) + ' · e-mail, quadra e lote apagados' : `Quadra ${esc(r.quadra)} · Lote ${esc(r.lote)} · ${esc(r.email)}`}</small><small>${esc(when(r.at))} · ${stat(r)}</small></span><span class="ctl">${!r.conf ? `<button class="btn" data-a="iscConf" data-id="${esc(r.id)}">${INS.sim ? 'Simular confirmação' : 'Confirmar manualmente'}</button>` : ''}${INS.sim || (eu && eu.papel === 'admin') ? `<button class="ic" data-a="iscDel" data-id="${esc(r.id)}" aria-label="Excluir a inscrição de ${esc(r.nome)}">✕</button>` : ''}</span></div>`).join('');
   return `<h2 class="h2">Inscrições pelo site${esc(DVN())}</h2>
 <p class="note">Entram os confirmados, por ordem de inscrição, cada um na série que escolheu. ${!SIZE ? '' : pre ? `Depois, revise as séries na aba Jogadores: o seletor de série passa o jogador para outra, e a página avisa se uma série de cima não ficar com ${SIZE}.` : `Com a temporada em andamento, série de cima cheia manda os últimos para a série de baixo.`} Quem já está na barragem é pulado. Dá para desfazer antes de publicar.</p>
 ${vPlan(pl, { conf: 'Esperando confirmar o e-mail, não entram', serie: 'Série que não existe mais' })}
 <div class="acts"><button class="btn ghost" data-a="close">Fechar</button><button class="btn pri" data-a="iscGo"${pl.total ? '' : ' disabled'}>Importar ${nJog(pl.total)}</button></div>
 <h3 class="h3">Todas as inscrições (${L.length})</h3>
 <div class="plist">${rows || '<p class="note">Nenhuma inscrição ainda.</p>'}</div>
-<p class="note">Só os nomes vão para a página. WhatsApp, e-mail, quadra e lote ficam só aqui, com a organização. E-mail, quadra e lote são apagados quando a inscrição é importada; o WhatsApp fica, para a organização falar com o jogador e incluir no grupo.</p>
+<p class="note">Só os nomes vão para a página. WhatsApp, e-mail, quadra e lote ficam só aqui, com a organização. E-mail, quadra e lote são apagados quando a inscrição é importada${INS.sim ? '' : ' e a página é publicada'}; o WhatsApp fica, para a organização falar com o jogador e incluir no grupo.</p>
 ${L.some(r => r.conf && r.whats) ? '<div class="acts start"><button class="btn" data-a="iscZap">Copiar nomes e WhatsApp dos confirmados</button></div>' : ''}
 ${INS.sim ? '<p class="note">Na prévia, estas inscrições ficam só neste aparelho e “Simular confirmação” faz o papel do clique no e-mail. <button class="lnk" data-a="iscReset">Voltar às inscrições de exemplo</button></p>' : ''}`;
 };
@@ -1522,8 +1551,8 @@ function render() {
   const fk = $('#modal').contains(document.activeElement) ? null : focusKey(document.activeElement);
   if (!SIM && !admin && S.oculta && PD().length) { bindS(); ui.cat = 0; ui.rd = 0; ui.rk = null; }
   renderChrome();
-  const v = { rodadas: vRounds, finais: vFinals, regras: vRules, ajuda: vHelp, jog: vPlayers, cfg: vCfg }[ui.tab] || vRank;
-  $('#main').innerHTML = (fresh ? vFresh() : '') + (G.demo || TEST ? vDemo() : '') + v(cat());
+  const v = { rodadas: vRounds, finais: vFinals, regras: vRules, ajuda: vHelp, jog: vPlayers, cfg: vCfg, insc: showInsc() ? vInscritos : vRank }[ui.tab] || vRank;
+  $('#main').innerHTML = (fresh ? vFresh() : '') + (G.demo || TEST || SIM ? vDemo() : '') + v(cat());
   if (fk) { const f = document.querySelector(fk); if (f) f.focus({ preventScroll: true }); }
   renderModal();
 }
@@ -1609,10 +1638,22 @@ async function publishAPI() {
     E = st; G = clone(st); bindS(); hist = []; fresh = st.at; modal = null;
     store.set(DK, null); store.set(PK, { rev: st.rev, st, at: st.at });
     toast('Publicado. O site atualiza para todos em 1 a 2 minutos.');
+    limparImportadas(st);
   } catch (e) {
     toast(e && e.m ? e.m : 'Sem conexão com o servidor. Tente de novo.');
   }
   busy = false; render();
+}
+/* depois de publicar: apaga e-mail, quadra e lote das inscrições importadas que de fato entraram na versão publicada */
+async function limparImportadas(st) {
+  const pend = store.get(LK);
+  if (!INS || !Array.isArray(pend) || !pend.length) return;
+  try {
+    const dentro = r => st.divs.some(d => d.id === (r.div || st.divs[0].id) && d.cats.some(c => c.players.some(p => !p.out && normName(p.name) === normName(r.nome))));
+    const ids = (await INS.list()).filter(r => pend.includes(r.id) && r.conf && !r.imp && dentro(r)).map(r => r.id);
+    if (ids.length) await INS.purge(ids);
+    store.set(LK, null); await iscLoad(); render();
+  } catch (e) { /* sem conexão: fica para a próxima publicação */ }
 }
 /* sair da organização neste aparelho; venceu = o servidor não aceitou mais a entrada */
 async function sair(venceu) {
@@ -1766,18 +1807,20 @@ const A = {
     const r = checkInsc(G, m.f);
     if (r.err) { toast(r.err); const el = document.querySelector(`#modal [data-f="${r.campo}"]`); if (el) el.focus(); return; }
     m.busy = true; renderModal();
-    try { const x = await INS.send(Object.assign(r.f, { aceite: Date.now(), aviso: AVISO_V })); m.f = Object.assign({}, x.r); m.st = x.dup ? 'dup' : 'sent'; }
+    try { const x = await INS.send(Object.assign(r.f, { aceite: Date.now(), aviso: AVISO_V })); m.f = Object.assign({}, x.r); m.st = x.dup ? 'dup' : 'sent'; store.set(MK, { nome: x.r.nome, div: x.r.div }); }
     catch (e) {
       const er = e && e.j && e.j.err;
       toast(er === 'fechadas' ? 'As inscrições não estão abertas no momento.' : er === 'limite' ? 'Muitas tentativas neste aparelho. Tente de novo daqui a 1 hora.'
         : er === 'mail' ? 'Não consegui mandar o e-mail de confirmação. Confira o endereço e tente de novo.' : er === 'dados' ? 'O servidor não aceitou os dados. Confira os campos e tente de novo.'
         : 'Não consegui enviar agora. Tente de novo em instantes.');
     }
-    m.busy = false; await iscLoad();
+    m.busy = false; await iscLoad(); await pubLoad();
     if (modal === m) render();
   },
   iscConf: async t => {
-    const r = await INS.confirm(t.dataset.id); await iscLoad();
+    let r = null;
+    try { r = await INS.confirm(t.dataset.id); } catch (e) { toast('Não consegui confirmar agora. Tente de novo.'); return; }
+    await iscLoad(); await pubLoad();
     if (modal && modal.k === 'iscf') { if (r) modal.f = Object.assign({}, r); modal.st = 'ok'; }
     render();
     if (modal && modal.k === 'isc') toast(r ? r.nome + ': inscrição confirmada' : 'Inscrição não encontrada');
@@ -1788,6 +1831,7 @@ const A = {
     const got = new Set(pl.lists.flat().map(normName)), ids = mine.filter(r => r.conf && got.has(normName(r.nome))).map(r => r.id);
     modal = null; renderModal();
     act(() => { applyImport(S, pl); }, nJog(pl.total) + (pl.total === 1 ? ' importado' : ' importados') + ' das inscrições');
+    if (INS && ids.length && !INS.sim) { store.set(LK, [...new Set((store.get(LK) || []).concat(ids))]); return; }   // no site, o contato só é apagado depois de publicar
     if (INS && ids.length) { try { await INS.purge(ids); } catch (e) { toast('Não consegui apagar os contatos das inscrições importadas. Abra as inscrições e importe de novo mais tarde.'); } await iscLoad(); render(); }   // dado de contato só enquanto precisa
   },
   priv: () => { modal = { k: 'priv' }; renderModal(); },
@@ -1867,7 +1911,7 @@ const A = {
   },
   pub: () => { if (TEST) { toast('No teste nada é publicado. Use Descartar para voltar à prévia.'); return; } publish(); },
   discard: () => ask('Descartar as alterações que ainda não foram publicadas?', 'Descartar', () => {
-    G = clone(E); bindS(); hist = []; adj = null; store.set(DK, null); render(); toast('Alterações descartadas');
+    G = clone(E); bindS(); hist = []; adj = null; store.set(DK, null); store.set(LK, null); render(); toast('Alterações descartadas');
   }),
   undo: () => undo(),
   lgSend: async () => {
@@ -1956,7 +2000,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) { m
 const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 const mulberry = a => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 function simStart() {
-  if (SIM || !G.demo) return;
+  if (SIM || !(G.demo || admin)) return;
+  if (!G.demo && S.cats.some(c => c.players.filter(p => !p.out).length < 2)) { toast('Para simular, cada série precisa de pelo menos 2 jogadores.'); return; }
   const rnd = mulberry(Date.now() % 2147483647), gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return u - 3; };
   const st = Object.assign(clone(S), { po: null, ev: [], cats: S.cats.map(c => ({ id: c.id, name: c.name, players: c.players.filter(p => !p.via && !(p.out && p.since)).map(p => ({ id: p.id, name: p.name, since: p.since || 0, out: false })), rds: [] })) });
   const skill = {};
@@ -2036,10 +2081,10 @@ function capEnd() {
 }
 function* story() {
   const T = S.total, np = S.cats.reduce((t, c) => t + c.players.length, 0), nLate = S.cats.reduce((t, c) => t + c.players.filter(p => p.since).length, 0);
-  yield { t: 'Temporada simulada', c: `${np - nLate} ${FEM() ? 'jogadoras fictícias' : 'jogadores fictícios'} em ${S.cats.length} categorias${nLate ? ` (e mais ${nLate} que ${nLate > 1 ? 'entram' : 'entra'} durante a temporada)` : ''}. Todos começam com 0 ponto. ${DRAW ? `A rodada 1 é sorteada entre todos da série; depois, cada um é sorteado contra alguém a até ${DRAW} posições. O ranking inicial só desempata pontos iguais.` : 'A rodada 1 segue o ranking inicial, que também desempata pontos iguais.'}`, d: 4200 };
+  yield { t: 'Temporada simulada', c: `${np - nLate} ${!G.demo ? (FEM() ? 'jogadoras' : 'jogadores') : FEM() ? 'jogadoras fictícias' : 'jogadores fictícios'} em ${S.cats.length} categorias${nLate ? ` (e mais ${nLate} que ${nLate > 1 ? 'entram' : 'entra'} durante a temporada)` : ''}. Todos começam com 0 ponto. ${DRAW ? `A rodada 1 é sorteada entre todos da série; depois, cada um é sorteado contra alguém a até ${DRAW} posições. O ranking inicial só desempata pontos iguais.` : 'A rodada 1 segue o ranking inicial, que também desempata pontos iguais.'}`, d: 4200 };
   const DUE = Array.from({ length: T }, (_, i) => { const d = new Date(2027, i + 2, 0); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
   for (let k = 1; k <= T; k++) {
-    if ((k === 5 || k === 7) && S.cats.length > 1 && !canChallenge(S, 0)) {
+    if (G.demo && (k === 5 || k === 7) && S.cats.length > 1 && !canChallenge(S, 0)) {   // novatos fictícios só na prévia
       const won = k === 5, fem = /fem/i.test(S.name || ''), ev = entryChallenge(S, 0, won ? (fem ? 'Renata Valadares' : 'Rui Valadares') : (fem ? 'Tânia Arruda' : 'Tomás Arruda'), won);
       SIM.skill[ev.nid] = (won ? 2.6 : 1.2) + SIM.gauss() * 0.3; if (won) SIM.skill[ev.did] = SIM.skill[ev.old]; (ev.chain || []).forEach(x => { SIM.skill[x.did] = SIM.skill[x.old]; });
       ui.tab = 'rank'; ui.cat = 0; ui.rk = null;
@@ -2137,9 +2182,23 @@ function vSim() {
   return `<div class="bar sim"><div class="in2"><div class="simp" aria-hidden="true"><i style="width:${Math.round(SIM.prog * 100)}%"></i></div><div class="simt" aria-live="polite"><b>${esc(SIM.t)}</b><span>${SIM.c}</span></div><div class="simc">${ctl}<button class="btn" data-a="simExit">Sair</button></div></div></div>`;
 }
 
+/* ícone e modo app: um index.html publicado antes desta versão ainda não tem as marcações, então a página completa */
+if (MODE === 'web' && !document.querySelector('link[rel="manifest"]')) {
+  [['link', { rel: 'manifest', href: 'manifest.webmanifest' }], ['link', { rel: 'apple-touch-icon', href: 'apple-touch-icon.png' }], ['link', { rel: 'icon', type: 'image/png', sizes: '192x192', href: 'icon-192.png' }],
+    ['meta', { name: 'theme-color', content: '#b4532a' }], ['meta', { name: 'mobile-web-app-capable', content: 'yes' }], ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }], ['meta', { name: 'apple-mobile-web-app-title', content: 'Barragem' }]]
+    .forEach(([t, at]) => { const el = document.createElement(t); Object.keys(at).forEach(k => el.setAttribute(k, at[k])); document.head.appendChild(el); });
+}
+/* aberto como app na tela do celular não há botão de recarregar: ao voltar depois de 10 minutos, a página busca a versão mais recente */
+let saiuEm = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { saiuEm = Date.now(); return; }
+  const fora = saiuEm ? Date.now() - saiuEm : 0; saiuEm = 0;
+  if (MODE !== 'web' || fora < 6e5 || modal || SIM || busy || (admin && dirty())) { if (fora > 6e4 && INS && !SIM) pubLoad().then(() => { if (!modal) render(); }); return; }
+  location.reload();
+});
 async function boot() {
   if (API) {
-    admin = !!eu; render();
+    admin = !!eu; render(); pubLoad().then(render);
     if (eu) { api('/api/eu', null, true).then(r => { if (r.ok && eu && r.j.papel) { eu.papel = r.j.papel; store.set(SK, eu); } }).catch(() => {}); iscLoad().then(render); }
     else if (location.hash === '#organizador') { modal = { k: 'login', step: 1 }; renderModal(); }
     return;
@@ -2154,7 +2213,7 @@ async function boot() {
   canAdmin = !!(ART && (ed || location.hash === '#organizador')) || TEST;
   admin = TEST ? store.get(AK) === true : canAdmin && store.get(AK) !== false;
   if (TEST && !admin && dirty()) { G = clone(E); bindS(); hist = []; store.set(DK, null); }
-  await iscLoad();
+  await iscLoad(); await pubLoad();
   render();
   if (G.demo && location.hash === '#simulacao') simStart();
 }
