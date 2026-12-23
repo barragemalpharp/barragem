@@ -33,6 +33,7 @@ h2,h3,.ttl b,.av,.mv,.ld .n,.p3 .o,.p3 .n,.r2 .ps,.r2 .pt,.rl .sc,.msg b,.brand,
 .bar{position:absolute;left:0;bottom:0;height:8px;width:0;background:#7dc142;background:linear-gradient(90deg,#c5d92d,#7dc142 55%,#3c7a1e);transition:width .25s linear}
 .ctl{display:flex;flex:none}
 .ctl button{margin-left:12px;background:transparent;border:2px solid #3c7a1e;color:#2f6a14;border-radius:10px;font:600 22px Barlow,Arial,sans-serif;padding:8px 18px;min-height:44px;min-width:56px;cursor:pointer}
+.ctl a{display:none;align-items:center;margin-left:12px;background:#3c7a1e;border:2px solid #3c7a1e;color:#fff;border-radius:10px;font:600 22px Barlow,Arial,sans-serif;padding:8px 18px;min-height:44px;box-sizing:border-box;text-decoration:none}
 button:focus{outline:3px solid #2f6a14;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;margin:-5px}
 .chip{margin:5px;background:transparent;cursor:pointer;min-height:44px;padding:4px 18px;border-radius:999px;border:2px solid #3c7a1e;font-size:25px;font-weight:600;color:#2f6a14}
@@ -166,7 +167,7 @@ button:focus{outline:3px solid #2f6a14;outline-offset:2px}
   </div><div class="grad"></div></div>
   <section id="slide" aria-live="polite"></section>
   <div class="warn" id="warn"></div>
-  <div class="bot"><div id="where"></div><div class="ctl"><button id="prev" aria-label="Tela anterior">&lsaquo;</button><button id="play">Pausar</button><button id="next" aria-label="Próxima tela">&rsaquo;</button><button id="fs">Tela cheia</button></div></div>
+  <div class="bot"><div id="where"></div><div class="ctl"><a id="back" href="./">&lsaquo; Site</a><button id="prev" aria-label="Tela anterior">&lsaquo;</button><button id="play">Pausar</button><button id="next" aria-label="Próxima tela">&rsaquo;</button><button id="fs">Tela cheia</button></div></div>
   <div class="bar" id="bar"></div>
 </div></div>
 <div id="fotos"></div>
@@ -706,7 +707,7 @@ function reloadPage() {
   wantReload = false;
   get(location.pathname + '?t=' + Date.now(), function (txt) {
     var f = '';
-    ['demo', 'claro', 'escuro', 'site'].forEach(function (k) { if (has(k)) f += k + '&'; });
+    ['demo', 'claro', 'escuro', 'site', 'voltar'].forEach(function (k) { if (has(k)) f += k + '&'; });
     if (txt && txt.indexOf('id="stage"') > 0) location.replace(location.pathname + '?' + f + 'r=' + Date.now());
     else { boot = Date.now() - 5 * 36e5; show(i + 1); }   // sem rede: continua e tenta de novo em 1 hora
   });
@@ -748,6 +749,7 @@ function fotosPage() {
 }
 
 /* ===== comandos ===== */
+if (has('voltar')) $('back').style.display = 'inline-flex';   // aberta pelo botão Destaques do site: mostra a volta
 where.onclick = function (e) { var b = e.target; while (b && b !== where && !(b.getAttribute && b.getAttribute('data-j'))) b = b.parentNode; if (b && b !== where) show(+b.getAttribute('data-j')); };
 $('next').onclick = function () { show(i + 1); };
 $('prev').onclick = function () { show(i - 1); };
